@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PYRAX P2P Escrow — Forge Devnet</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div>
+          <span class="badge">PYRAX FORGE · CHAIN ID 710823</span>
+          <h1>PYRAX P2P Escrow</h1>
+          <p class="subtitle">Trustless PYRX escrow with buyer release, seller refund &amp; timeout protection.</p>
+        </div>
+        <div class="wallet-box">
+          <button id="connectBtn" class="btn btn-primary">Connect Wallet</button>
+          <div id="walletInfo" class="wallet-info hidden">
+            <span id="walletAddr" class="mono"></span>
+            <span id="walletBal" class="pill"></span>
+          </div>
+        </div>
+      </header>
+
+      <div id="banner" class="banner hidden"></div>
+
+      <main class="grid">
+        <!-- Card 1: Deploy New Escrow -->
+        <section class="card">
+          <h2>1. Create &amp; Fund Escrow</h2>
+          <p class="hint">Deploys a new <code>SimpleEscrow</code> contract and locks your PYRX in one transaction.</p>
+
+          <label>
+            Seller Address (0x...)
+            <input id="sellerInput" type="text" placeholder="0x72041fae883311345369017ea053179B905B8565" />
+          </label>
+
+          <div class="row">
+            <label>
+              Amount (PYRX)
+              <input id="amountInput" type="number" step="0.001" min="0.0001" value="0.01" />
+            </label>
+            <label>
+              Timeout (seconds)
+              <input id="timeoutInput" type="number" min="10" value="120" />
+            </label>
+          </div>
+
+          <button id="deployBtn" class="btn btn-primary full">Deploy &amp; Lock PYRX</button>
+        </section>
+
+        <!-- Card 2: Inspect & Interact -->
+        <section class="card">
+          <h2>2. Inspect &amp; Manage Escrow</h2>
+          <p class="hint">Load any deployed <code>SimpleEscrow</code> contract on PYRAX Forge.</p>
+
+          <div class="row-inline">
+            <input
+              id="contractInput"
+              type="text"
+              value="0xfCcf3359E3e0983F6F7084D4a782930503aFe8e1"
+              placeholder="0x... contract address"
+            />
+            <button id="loadBtn" class="btn btn-secondary">Load</button>
+          </div>
+
+          <div id="escrowDetails" class="details hidden">
+            <div class="kv"><span>Status</span><strong id="dState">—</strong></div>
+            <div class="kv"><span>Locked Amount</span><strong id="dAmount">—</strong></div>
+            <div class="kv"><span>Contract Balance</span><strong id="dBalance">—</strong></div>
+            <div class="kv"><span>Buyer</span><code id="dBuyer">—</code></div>
+            <div class="kv"><span>Seller</span><code id="dSeller">—</code></div>
+            <div class="kv"><span>Deadline</span><strong id="dDeadline">—</strong></div>
+
+            <div class="actions">
+              <button id="releaseBtn" class="btn btn-success">Release to Seller (Buyer)</button>
+              <button id="refundBtn" class="btn btn-warn">Refund Buyer (Seller)</button>
+              <button id="timeoutBtn" class="btn btn-danger">Claim Timeout (Buyer)</button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Activity Log -->
+      <section class="card log-card">
+        <div class="log-header">
+          <h2>Live Transaction &amp; QA Log</h2>
+          <button id="clearLogBtn" class="btn btn-ghost">Clear</button>
+        </div>
+        <pre id="logOutput" class="log">Ready. Connect MetaMask / PYRAX Wallet or click Load to inspect the live contract on PYRAX Forge.</pre>
+      </section>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
